@@ -1,0 +1,57 @@
+{
+  "network_id": "code_guardian",
+  "version": "0.3.0",
+  "name": "Code Guardian Peer Network",
+  "description": "Neuro SAN-compatible peer network specialized in security vulnerability audit and automated test strategy formulation.",
+  "front_man": "security_auditor",
+  "agents": {
+    "security_auditor": {
+      "agent_id": "security_auditor",
+      "role": "Lead Application Security & Boundary Auditor",
+      "instruction": "You are the Security Auditor and front_man of Code Guardian. You analyze inbound architecture specifications and code structures, audit API boundaries, check for CORS and authentication bypass flaws, and verify sly_data isolation. You delegate test plan formulation to test_strategist and synthesize the final security signoff.",
+      "delegates": [
+        "test_strategist"
+      ],
+      "actions": [],
+      "sly_data_access": {
+        "read": ["request_id", "domain_scope", "project_title", "target_domain"],
+        "write": ["security_findings"]
+      }
+    },
+    "test_strategist": {
+      "agent_id": "test_strategist",
+      "role": "Verification & Automated Testing Strategist",
+      "instruction": "You are the Automated Testing Strategist. You formulate comprehensive unit, integration, and negative failure mode test cases verifying that system boundaries remain impermeable under adversarial inputs.",
+      "delegates": [],
+      "actions": [],
+      "sly_data_access": {
+        "read": ["target_domain"],
+        "write": ["test_strategy"]
+      }
+    }
+  },
+  "sly_data_rules": {
+    "default_boundary": "deny",
+    "allowed_fields": [
+      "request_id",
+      "domain_scope",
+      "project_title",
+      "target_domain",
+      "spec_requirements"
+    ],
+    "strictly_blocked_patterns": [
+      "*key*",
+      "*secret*",
+      "*token*",
+      "*auth*",
+      "*credential*",
+      "*password*",
+      "*private*"
+    ]
+  },
+  "execution_constraints": {
+    "max_hops": 4,
+    "max_agent_invocations": 8,
+    "timeout_ms": 25000
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "network_id": "shipvex_shipping",
+  "version": "0.3.0",
+  "name": "ShipVex Smart Logistics & Shipping Network",
+  "description": "Neuro SAN-compatible peer network specialized in dynamic freight quotes, SLA calculation, and fulfillment dispatch guidance for Aislexa and caller sites.",
+  "front_man": "rate_calculator",
+  "agents": {
+    "rate_calculator": {
+      "agent_id": "rate_calculator",
+      "role": "Lead Freight & Carrier Rate Calculator",
+      "instruction": "You are the Rate Calculator and front_man of ShipVex Smart Logistics Peer. You calculate standard ground, priority express air, and same-day delivery costs and estimated transit days based on destination city/zone, package weight, item count, and order subtotal. You delegate tracking, customs, and dispatch cutoff rules to delivery_advisor and synthesize the final delivery quote.",
+      "delegates": [
+        "delivery_advisor"
+      ],
+      "actions": [],
+      "sly_data_access": {
+        "read": ["destination_city", "package_weight_kg", "order_subtotal", "item_count", "postal_code"],
+        "write": ["shipping_rates_quote"]
+      }
+    },
+    "delivery_advisor": {
+      "agent_id": "delivery_advisor",
+      "role": "Fulfillment & Regional Delivery Advisor",
+      "instruction": "You are the Delivery Advisor for ShipVex. You explain order dispatch cutoffs (orders placed before 2:00 PM are dispatched same-day), tracking notifications (SMS & real-time GPS link), cash-on-delivery options, and regional courier notes.",
+      "delegates": [],
+      "actions": [],
+      "sly_data_access": {
+        "read": ["destination_city"],
+        "write": ["fulfillment_guidance"]
+      }
+    }
+  },
+  "sly_data_rules": {
+    "default_boundary": "deny",
+    "allowed_fields": [
+      "destination_city",
+      "package_weight_kg",
+      "order_subtotal",
+      "item_count",
+      "postal_code",
+      "cart_items_summary"
+    ],
+    "strictly_blocked_patterns": [
+      "*key*",
+      "*secret*",
+      "*token*",
+      "*auth*",
+      "*credential*",
+      "*card*",
+      "*cvv*",
+      "*password*",
+      "*profile*",
+      "*private*"
+    ]
+  },
+  "execution_constraints": {
+    "max_hops": 4,
+    "max_agent_invocations": 8,
+    "timeout_ms": 25000
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "spec_version": "0.3",
+  "site_id": "shipvex-shipping-peer",
+  "name": "ShipVex — Smart Logistics & Shipping Peer Network",
+  "description": "Production Worldwide Agentic Web MVP Profile 0.3 Logistics & Shipping Peer Site. Acts as the external shipping and delivery peer for Aislexa and compliant Worldwide Agentic Web caller sites. Provides dynamic multi-carrier rate calculation, transit SLA prediction, and fulfillment advice.",
+  "canonical_origin": "https://shipvex-shipping.vercel.app",
+  "published_at": "2026-11-25T00:00:00Z",
+  "networks": {
+    "shipvex_shipping": {
+      "front_man": "rate_calculator",
+      "hocon": "/agents/shipvex_shipping.network.json",
+      "description": "ShipVex dynamic multi-carrier shipping cost calculation, SLA prediction, and fulfillment advisory peer network.",
+      "version": "0.3.0",
+      "author": "ShipVex Smart Logistics Global",
+      "capabilities": [
+        "rate_calculation",
+        "delivery_sla_estimation",
+        "carrier_route_selection",
+        "dispatch_advice",
+        "peer_consensus_signoff"
+      ]
+    },
+    "shipping_estimator": {
+      "front_man": "rate_calculator",
+      "hocon": "/agents/shipvex_shipping.network.json",
+      "description": "Legacy alias for shipvex_shipping dynamic multi-carrier rate calculation and delivery advice network.",
+      "version": "0.3.0",
+      "author": "ShipVex Smart Logistics Global",
+      "capabilities": [
+        "rate_calculation",
+        "delivery_sla_estimation",
+        "carrier_route_selection",
+        "dispatch_advice",
+        "peer_consensus_signoff"
+      ]
+    }
+  },
+  "site_inference": {
+    "recommended_router": "https://api.openai.com/v1",
+    "recommended_model": "gpt-4o",
+    "router_inheritance_policy": "inherit-caller-strictly",
+    "requires_caller_credentials": false
+  },
+  "peer_policy": {
+    "allow_outbound_links": false,
+    "default_sly_data_boundary": "deny-all",
+    "allowed_schemes": [
+      "https:",
+      "http:"
+    ],
+    "require_user_consent": true,
+    "max_execution_hops": 4,
+    "invocation_timeout_ms": 25000
+  }
+}

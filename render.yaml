@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: shipvex-logistics-peer
+    env: static
+    buildCommand: npm run build
+    staticPublishPath: ./dist
+    headers:
+      - path: /agents/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /agents/*
+        name: Access-Control-Allow-Methods
+        value: "GET, OPTIONS"
+      - path: /agents/*
+        name: Access-Control-Allow-Headers
+        value: "*"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
